@@ -28,9 +28,13 @@ class LoginController extends Controller
 	 */
 	public function store(Request $request)
 	{
-		Auth::loginUsingId(5);
+		$user = Auth::loginUsingId(5);
 
-		activity('login')->event('login')->log('Usuário fez o login');
+		activity('login')
+		->performedOn($user)
+		->causedBy($user)
+		->event('login')
+		->log('Usuário fez o login');
 
 		return redirect(route('home'));
 	}
@@ -64,9 +68,15 @@ class LoginController extends Controller
 	 */
 	public function destroy()
 	{
-		Auth::logout();
+		$user = Auth::user();
 
-		activity('logout')->event('logout')->log('Usuário fez o logout');
+		activity('logout')
+		// ->performedOn($user)
+		// ->causedBy($user->id)
+		->event('logout')
+		->log('Usuário fez o logout');
+
+		Auth::logout();
 
 		return redirect(route('home'));
 	}
