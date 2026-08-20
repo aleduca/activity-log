@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Activitylog\Contracts\Activity;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
@@ -27,6 +28,12 @@ class User extends Authenticatable
 			fn ($event) => "Esse model foi {$event}: " . User::class
 		);
 		// ->useLogName('Model: ' . User::class);
+	}
+
+	public function beforeActivityLogged(Activity $activity, string $eventName)
+	{
+		$activity->description = "activity.logs.message.{$eventName}";
+		$activity->properties = ['name' => 'Alexandre', 'is_admin' => true];
 	}
 
 	/**

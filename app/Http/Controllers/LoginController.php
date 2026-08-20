@@ -34,6 +34,9 @@ class LoginController extends Controller
 		->performedOn($user)
 		->causedBy($user)
 		->event('login')
+		->withProperties([
+			'name' => 'Meu nome',
+		])
 		->log('Usuário fez o login');
 
 		return redirect(route('home'));

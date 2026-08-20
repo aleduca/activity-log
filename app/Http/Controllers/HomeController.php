@@ -14,11 +14,11 @@ class HomeController extends Controller
 		// 	'password' => bcrypt('123'),
 		// ]);
 
-		$user = User::find(4);
+		$user = User::find(6);
 
-		// $user->update([
-		// 	'name' => 'Joana',
-		// ]);
+		$user->update([
+			'name' => 'Maria',
+		]);
 
 		// $user->delete();
 
