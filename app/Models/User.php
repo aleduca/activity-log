@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Activitylog\Contracts\Activity;
+use Spatie\Activitylog\Models\Concerns\CausesActivity;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
@@ -18,7 +19,7 @@ use Spatie\Activitylog\Support\LogOptions;
 class User extends Authenticatable
 {
 	/** @use HasFactory<UserFactory> */
-	use HasFactory, Notifiable, LogsActivity;
+	use HasFactory, Notifiable, LogsActivity, CausesActivity;
 
 	// protected static $recordEvents = ['updated', 'created', 'deleted'];
 
@@ -26,15 +27,16 @@ class User extends Authenticatable
 	{
 		return LogOptions::defaults()->setDescriptionForEvent(
 			fn ($event) => "Esse model foi {$event}: " . User::class
-		);
+		)->logOnlyDirty()
+		->logOnly(['name', 'email']);
 		// ->useLogName('Model: ' . User::class);
 	}
 
-	public function beforeActivityLogged(Activity $activity, string $eventName)
-	{
-		$activity->description = "activity.logs.message.{$eventName}";
-		$activity->properties = ['name' => 'Alexandre', 'is_admin' => true];
-	}
+	// public function beforeActivityLogged(Activity $activity, string $eventName)
+	// {
+	// $activity->description = "activity.logs.message.{$eventName}";
+	// $activity->properties = ['name' => 'Alexandre', 'is_admin' => true];
+	// }
 
 	/**
 	 * Get the attributes that should be cast.
