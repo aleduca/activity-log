@@ -10,29 +10,18 @@ class HomeController extends Controller
 {
 	public function index()
 	{
-		// User::create([
-		// 	'name' => 'João',
-		// 	'email' => 'joao@email.com.br',
-		// 	'password' => bcrypt('123'),
-		// ]);
-
 		Auth::loginUsingId(8);
 
-		$user = User::find(6);
+		$user = User::find(7);
 
-		// $user->update([
-		// 	'name' => 'Alexandre',
-		// 	'email' => 'email3@email.com.br',
-		// ]);
-
-		// dd(Auth::user());
+		$user->update([
+			'name' => 'Pedro',
+			'email' => 'email@email.com.br',
+		]);
 
 		$user = Auth::user();
 
-		dd(Activity::causedBy($user)->get());
-		// dd(Activity::all()->last()->attribute_changes['old']);
-
-		// dd(Auth::user()->activitiesAsCauser->last()->attribute_changes['attributes']);
+		dd(Activity::find(4)->attribute_changes['old']);
 
 		// $user->delete();
 
