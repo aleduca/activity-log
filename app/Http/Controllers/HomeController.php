@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-use Spatie\Activitylog\Models\Activity;
 
 class HomeController extends Controller
 {
@@ -12,17 +11,24 @@ class HomeController extends Controller
 	{
 		Auth::loginUsingId(8);
 
-		$user = Auth::user();
+		$user = User::find(2);
 
-		$subject = User::find(4);
+		$i = 1;
+		foreach (['Maria', 'Alexandre', 'Pedro', 'Joana'] as $name) {
+			// activity('log de teste')
+			// ->event('teste')
+			// ->log('Log do user ' . $name);
 
-		// dd($user->activitiesAsCauser->get(1)->attribute_changes['old']);
+			$user->create([
+				'name' => $name,
+				'email' => 'email' . $i . '@email.com.br',
+				'password' => bcrypt('123'),
+			]);
 
-		// dd(Activity::with(['causer', 'subject'])->latest()->get());
+			$i++;
+		}
 
-		// dd(Activity::forSubject($subject)->causedBy($user)->forEvent('updated')->get());
-
-		// dd(Activity::inLog('login', 'logout')->get());
+		sleep(10);
 
 		return view('home');
 	}
