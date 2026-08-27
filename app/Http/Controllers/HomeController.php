@@ -13,19 +13,10 @@ class HomeController extends Controller
 
 		$user = User::find(2);
 
-		$i = 1;
 		foreach (['Maria', 'Alexandre', 'Pedro', 'Joana'] as $name) {
-			// activity('log de teste')
-			// ->event('teste')
-			// ->log('Log do user ' . $name);
-
-			$user->create([
-				'name' => $name,
-				'email' => 'email' . $i . '@email.com.br',
-				'password' => bcrypt('123'),
-			]);
-
-			$i++;
+			activity('log de teste')
+			->event('teste')
+			->log('Log do user ' . $name);
 		}
 
 		sleep(10);
