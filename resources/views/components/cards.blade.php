@@ -8,6 +8,7 @@
 
       <p class="mt-3 text-3xl font-bold">
           {{-- Total activities --}}
+          {{ $activities->total() }}
       </p>
 
   </div>
@@ -22,6 +23,7 @@
 
       <p class="mt-3 text-3xl font-bold text-cyan-400">
           {{-- Count users activities --}}
+          {{ $activities->pluck('causer_id')->unique()->count() }}
       </p>
 
   </div>
@@ -36,6 +38,7 @@
 
       <p class="mt-3 text-lg font-semibold">
           {{-- date --}}
+          {{ optional($activities->first())->created_at->diffForHumans() }}
       </p>
 
   </div>

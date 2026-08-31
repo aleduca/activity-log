@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Spatie\Activitylog\Models\Activity;
 
 class HomeController extends Controller
 {
@@ -11,16 +11,8 @@ class HomeController extends Controller
 	{
 		Auth::loginUsingId(8);
 
-		$user = User::find(2);
+		$activities = Activity::with(['causer', 'subject'])->latest()->paginate(20);
 
-		foreach (['Maria', 'Alexandre', 'Pedro', 'Joana'] as $name) {
-			activity('log de teste')
-			->event('teste')
-			->log('Log do user ' . $name);
-		}
-
-		sleep(10);
-
-		return view('home');
+		return view('home', compact('activities'));
 	}
 }
